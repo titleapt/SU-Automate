@@ -4,11 +4,12 @@ const { chromium } = require("@playwright/test");
 exports.tabDepartmentPage = class tabDepartmentPage {
   constructor(page) {
     this.page = page;
-    this.tabDepartment = page.locator("//span[text()='Departments']");
-    this.buttonReviewer = page.locator("//span[text()='Reviewer']");
+    this.tabEAcademic = page.locator(`//span[text()='e-Academic']`)
+    this.tabDepartment = page.locator(`//span[text()='Departments']`);
+    this.buttonReviewer = page.locator(`//*[@id="root"]/div/div/div/div/main/div/div/div/div/div/div/div/table/tbody/tr[4]/td[3]/div/button[1]/span`);
     this.fieldInputName = page.locator("id=request-faculty-approval-config_0_approvals_0");
-    this.buttonDeleteReviewer = page.locator("//span[text()='Delete reviewer']"); // `//*[@id="request-faculty-approval-config"]/div[2]/div/div/div/div/button/span[2]`
-    this.buttonAddReviewer = page.locator("//span[text()='Add reviewer']");       // `//*[@id="request-faculty-approval-config"]/div[2]/div/div/div/div/button/span[2]`
+    this.buttonDeleteReviewer = page.locator("//span[text()='Delete reviewer']"); 
+    this.buttonAddReviewer = page.locator("//span[text()='Add reviewer']");       
     
     this.buttonApprover = page.locator("//span[text()='Approver']");
     this.buttonDeleteApprover = page.locator("//span[text()='Delete approver']");
@@ -17,7 +18,10 @@ exports.tabDepartmentPage = class tabDepartmentPage {
     this.buttonCancel = page.locator("//span[text()='Cancel']")
     this.buttonSave = page.locator("//span[text()='Save']")
   }
-
+  
+  async clickDropdownEAcademic(){
+    await this.tabEAcademic.click();
+  }
   async goToTabDepartment(){
     await this.tabDepartment.click();
   }
@@ -34,7 +38,7 @@ exports.tabDepartmentPage = class tabDepartmentPage {
   async clickCancel(){
     await this.buttonCancel.click();
   }
-  async pressAddMoreReviewer(){
+  async clickAddMoreReviewer(){
     await this.buttonAddReviewer.click();
   }
   async clickDeleteReviewer(){
@@ -43,7 +47,7 @@ exports.tabDepartmentPage = class tabDepartmentPage {
   async goToListApprover(){
     await this.buttonApprover.click();
   }
-  async pressAddMoreApprover(){
+  async clickAddMoreApprover(){
     await this.buttonAddApprover.click();
   }
   async clickDeleteApprove(){
