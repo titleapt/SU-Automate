@@ -8,11 +8,11 @@ exports.RequestForm = class RequestForm {
     this.eacademicNameEN = page.getByPlaceholder('Please fill e-academic form in english');
     this.requestFormGroup = page.locator('//*[@id="request-form_group"]');
     this.generalGroup = page.getByTitle('ทั่วไป');
-    this.descriptionTH = page.getByPlaceholder('Please fill description');
-    this.descriptionEN = page.getByPlaceholder('Please fill English');
+    this.descriptionTH = page.locator('//*[@id="request-form_requestDescription"]');
+    this.descriptionEN = page.locator('//*[@id="request-form_requestDescriptionEng"]');
     this.inputNameTH = page.getByPlaceholder('Please fill field name');
     this.inputNameEN = page.getByPlaceholder('Please fill field English name');
-    this.inputType = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
+    this.inputTypeD = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
     this.longTextType = page.getByTitle('Long text');
     this.nextEacademicForm = page.locator('//*[@id="request-form"]/div[8]/div[5]/button');
     this.dropdownApprovalGroup = page.getByLabel('Approval group');
@@ -38,33 +38,29 @@ exports.RequestForm = class RequestForm {
         await this.descriptionTH.fill(detailTH);
     }
     async inputDescriptionEN(detailEN){
-        await this.descriptionTH.fill(detailEN);
+        await this.descriptionEN.fill(detailEN);
     }
     async inputNameFormTH(nameTH){
         await this.inputNameTH.fill(nameTH);
     }
     async inputNameFormEN(nameEN){
-        await this.inputNameEN(nameEN);
+        await this.inputNameEN.fill(nameEN);
     }
     async inputType(){
-        await this.inputType.click();
-    }
-    async longTextType(){
+        await this.inputTypeD.click();
         await this.longTextType.click();
     }
-    async nextEacademicForm(){
+    async nextEacademic(){
         await this.nextEacademicForm.click();
     }
-    async dropdownApprovalGroup(){
+    async dropdownApproval(){
         await this.dropdownApprovalGroup.click();
-    }
-    async advisorType(){
         await this.advisorType.click();
     }
-    async nextApproveProcess(){
+    async nextApprove(){
         await this.nextApproveProcess.click();
     }
-    async createButton(){
+    async createForm(){
         await this.createButton.click();
     }
 };

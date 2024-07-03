@@ -11,7 +11,6 @@ exports.Login = class Login {
         this.fieldPassword = page.getByPlaceholder('password/รหัสผ่าน')
         this.buttonLogin = page.getByRole('button', { name: 'เข้าสู่ระบบ/Login' })
         this.buttonConfrimLogin = page.getByRole('button', { name: 'Yes' })
-
     }
 
     async gotoLoginAdminPage() {
