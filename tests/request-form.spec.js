@@ -19,6 +19,7 @@ test('create request form e-academic', async ({ page }) => {
     await login.gotoLoginAdminPage();
     await login.loginWithSSO();
     await login.loginWithAzure();
+    
     await page.waitForURL('https://smartplus-dev.su.ac.th/admin/home')
     await expect(page).toHaveURL('https://smartplus-dev.su.ac.th/admin/home');
     await page.getByRole('menuitem', { name: 'solution e-Academic' }).click();
