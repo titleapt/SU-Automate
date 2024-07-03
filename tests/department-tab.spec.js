@@ -5,7 +5,7 @@ const { Login } = require("../pageObject/login");
 test.describe("ผู้ใช้ต้องการใช้งานที่แท็ป Department", async () => {
     test("admin เพิ่ม/ลบ reviewer", async ({page}) => {
         await test.step("ล็อคอิน", async () => {
-            const LoginPage = new Login(page);
+        const LoginPage = new Login(page);
             await LoginPage.gotoLoginAdminPage();
             await LoginPage.loginWithSSO();
             await LoginPage.loginWithAzure();
