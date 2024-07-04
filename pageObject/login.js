@@ -41,7 +41,7 @@ exports.Login = class Login {
 
     async checkExpectTx(text) {
         await expect(this.page.getByTestId(id).getByText(text)).toBeVisible();
-      }
+    }
 
 
 }
