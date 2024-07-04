@@ -14,7 +14,7 @@ exports.Login = class Login {
     }
 
     async gotoLoginAdminPage() {
-        await this.page.goto('https://smartplus-dev.su.ac.th/admin/auth');
+        await this.page.goto('admin/auth');
     }
 
     async loginWithSSO() {
