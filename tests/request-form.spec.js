@@ -4,16 +4,21 @@ const { RequestForm } = require('../pageObject/requestform/request-form');
 const { Login } = require('../pageObject/login') ;
 
 const testData = {
+    suDev: 'https://smartplus-dev.su.ac.th/admin/home',
     eacademicNameTH: "ชื่อคำร้อง",
     eacademicNameEN: "RequestformName",
     descriptionTH: "thai",
     descriptionEN: "eng",
     nameTH: "ชื่ออาจารย์",
     nameEN: "teacherName",
+    editEacademicNameTH: "แก้ไขชื่อคำร้องภาษาไทย",
+    editEacademicNameENe: "แก้ไขชื่อคำร้องภาษาอังกฤษ",
+    editnameTH: "ชื่อ",
+    editnameEN: "Name",
 };
 
 test.describe("ตรวจสอบการทำงานของ Tab E-academic Form", async () => {
-    test('create request form e-academic', async ({ page }) => {
+    test('workflow tab request form e-academic', async ({ page }) => {
         const requestForm = new RequestForm(page)
         const login = new Login(page)
 
@@ -23,13 +28,13 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await login.loginWithAzure();
         })
         await test.step("Check URL SU Smart Plus", async () => {
-            await requestForm.waitUrl();
-            await requestForm.checkUrl();
+            await requestForm.waitUrl(testData.suDev);
         })
         await test.step("create e-academic form", async () => {
+            await requestForm.tabEacademic();
             await requestForm.createEacademic();
-            await requestForm.inputEacademicTH(testData.eacademicNameTH);
-            await requestForm.inputEacademicEN(testData.eacademicNameEN);
+            await requestForm.inputEacademicFormTH(testData.eacademicNameTH);
+            await requestForm.inputEacademicFormEN(testData.eacademicNameEN);
             await requestForm.dropdownGroup();
             await requestForm.inputDescriptionTH(testData.descriptionTH);
             await requestForm.inputDescriptionEN(testData.descriptionEN);
@@ -38,10 +43,24 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.inputType();
             await requestForm.nextEacademic();
             await requestForm.dropdownApproval();
+            await requestForm.chooseAdvisor();
             await requestForm.nextApprove();
-            await page.locator('//*[@id="request-form_target_facultyIds"]/div/div[7]/label/span[1]/input').click();
+            await requestForm.chooseSci();
             await requestForm.createForm();
         })
-    
+        await test.step("edit e-academic form", async () => {
+            await requestForm.pressKebabButton();
+            await requestForm.pressEditButton();
+            await requestForm.inputEacademicFormTH(testData.editEacademicNameTH);
+            await requestForm.inputEacademicFormEN(testData.editEacademicNameENe);
+            await requestForm.editNameFormTH(testData.editnameTH);
+            await requestForm.editNameFormEN(testData.editnameEN);
+            await requestForm.editType();
+            await requestForm.nextEacademic();
+            await requestForm.addApprovalProcess();
+            await requestForm.chooseDean();
+            await requestForm.nextApprove();
+            await requestForm.saveEdit();
+        })
     });
 });
