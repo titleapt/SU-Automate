@@ -23,14 +23,14 @@ exports.Login = class Login {
 
     async loginWithAzure() {
 
-        await this.fieldEmail.fill("_su_smartp-12@su.ac.th");
+        await this.fieldEmail.fill("_su_smartp-02@su.ac.th");
         
         await Promise.all([
             this.page.waitForNavigation(),
             this.buttonNext.click()
         ]);
-        await this.fieldUserName.fill('_su_smartp-12');
-        await this.fieldPassword.fill('pinpinpin@Su451');
+        await this.fieldUserName.fill('_su_smartp-02');
+        await this.fieldPassword.fill('theesaran@Su808');
         
         await Promise.all([
             this.page.waitForNavigation(),
