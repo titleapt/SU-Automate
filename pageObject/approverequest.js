@@ -1,10 +1,10 @@
 const { expect } = require('@playwright/test');
 const { chromium } = require('@playwright/test');
 
-exports.LoginPageSU = class LoginPageSU {
+exports.TabApproveRequest = class TabApproveRequest {
     constructor(page) {
         this.page = page;
-        this.tabeAcademic = page.getByRole('menuitem', { name: 'solution e-Academic' });
+        this.tabEAcademic = page.locator(`//span[text()='e-Academic']`);
         this.tabApproveRequest = page.getByRole('menuitem', { name: 'Approve Request' });
 
         this.seemore = page.locator('tr:nth-child(6) > td:nth-child(10)');
@@ -16,7 +16,7 @@ exports.LoginPageSU = class LoginPageSU {
 
         this.buttonApprove = page.getByTestId('page-action').getByTestId('request-approve-button');
         this.buttonReject = page.getByRole('button', { name: 'Reject' });
-        this.buttonPreview = getByTestId('page-content').getByTestId('request-approve-button');
+        //this.buttonPreview = getByTestId('page-content').getByTestId('request-approve-button');
         this.buttonDownload = page.getByTestId('request-approve-button');
         this.buttonClose = page.getByLabel('Close', { exact: true });
         this.buttonCancel = page.getByRole('button', { name: 'Cancel' });
@@ -27,75 +27,75 @@ exports.LoginPageSU = class LoginPageSU {
 
     }
 
-    async tabeAcademic() {
-        await this.tabeAcademic.click();
-    }
+    async clickEAcademic(){
+        await this.tabEAcademic.click();
+      }
     
-    async tabApproveRequest() {
+    async clicktabApproveRequest() {
         await this.tabApproveRequest.click();
     }
 
-    async seemore() {
+    async clickseemore() {
         await this.seemore.click();
     }
 
-    async searchStudentName() {
+    async clicksearchStudentName() {
         await this.searchStudentName.click();
     }
 
-    async filterByRequestForm() {
+    async selectfilterByRequestForm() {
         await this.filterByRequestForm.click();
     }
 
-    async filterByfaculty() {
+    async selectfilterByfaculty() {
         await this.filterByfaculty.click();
     }
 
-    async filterByRequestDate() {
+    async selectfilterByRequestDate() {
         await this.filterByRequestDate.click();
     }
 
-    async filterByStatus() {
+    async selectfilterByStatus() {
         await this.filterByStatus.click();
     }
 
-    async buttonApprove() {
+    async clickbuttonApprove() {
         await this.buttonApprove.click();
     }
 
-    async buttonReject() {
+    async clickbuttonReject() {
         await this.buttonReject.click();
     }
 
-    async buttonPreview() {
-        await this.buttonPreview.click();
-    }
+     async clickbuttonPreview() {
+         await this.buttonPreview.click();
+     }
 
-    async buttonDownload() {
+    async clickbuttonDownload() {
         await this.buttonDownload.click();
     }
 
-    async buttonClose() {
+    async clickbuttonClose() {
         await this.buttonClose.click();
     }
 
-    async buttonCancel() {
+    async clickbuttonCancel() {
         await this.buttonCancel.click();
     }
 
-    async sendMessegeToStudent() {
+    async clicksendMessegeToStudent() {
         await this.sendMessegeToStudent.click();
     }
 
-    async buttonOkey() {
+    async clickbuttonOkey() {
         await this.buttonOkey.click();
     }
 
-    async fieldReason() {   //กรอกข้อมูล
+    async enterfieldReason() {   //กรอกข้อมูล
         await this.fieldReason.click();
     }
 
-    async buttonConfirm() {
+    async clickbuttonConfirm() {
         await this.buttonConfirm.click();
     }
 }
