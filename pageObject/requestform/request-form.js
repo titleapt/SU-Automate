@@ -17,11 +17,11 @@ exports.RequestForm = class RequestForm {
         this.nameTH = page.getByPlaceholder('Please fill field name');
         this.nameEN = page.getByPlaceholder('Please fill field English name');
         this.inputTypeD = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
+
         this.editEacademicNameTH = page.locator('//*[@id="request-form_requestName"]')
         this.editEacademicNameEN = page.locator('//*[@id="request-form_requestNameEng"]')
         this.editTypeD = page.locator(`(//span[@class='ant-select-selection-item'])[2]`);
         this.editApprovalGroup = page.locator('//*[@id="request-form"]/div[8]/div[3]/div[1]/div/div/div/div/div[2]/div[1]/div/div/div/div[2]/div/div/div/div')
-
         this.editNameTH = page.getByTestId('fieldName-0').getByPlaceholder('Please fill field name');
         this.editNameEN = page.getByTestId('fieldNameEng-0').getByPlaceholder('Please fill field English name');
         this.longTextType = page.getByTitle('Long text');
@@ -123,5 +123,12 @@ exports.RequestForm = class RequestForm {
     }
     async saveEdit(){
         await this.saveEditButton.click();
+    }
+    async checkCreated(nameCreate){
+        await expect(this.page.getByRole('cell', { name: nameCreate }).first()).toBeVisible();
+    }
+    async checkEdited(nameEdit){
+        await expect(this.page.getByRole('cell', { name: nameEdit }).first()).toBeVisible();
+
     }
 };

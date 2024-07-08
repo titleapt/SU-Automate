@@ -49,6 +49,7 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.nextApprove();
             await requestForm.chooseSci();
             await requestForm.createForm();
+            await requestForm.checkCreated(testData.eacademicNameTH)
         })
         await test.step("edit e-academic form", async () => {
             await requestForm.pressKebabButton();
@@ -63,8 +64,7 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.chooseDean();
             await requestForm.nextApprove();
             await requestForm.saveEdit();
-            await requestForm.checkEdited();
+            await requestForm.checkEdited(testData.editEacademicNameTH)
         })
-
     });
 });
