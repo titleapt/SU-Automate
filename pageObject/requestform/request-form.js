@@ -14,15 +14,22 @@ exports.RequestForm = class RequestForm {
         this.generalGroup = page.getByTitle('ทั่วไป');
         this.descriptionTH = page.locator('//*[@id="request-form_requestDescription"]');
         this.descriptionEN = page.locator('//*[@id="request-form_requestDescriptionEng"]');
-        this.NameTH = page.getByPlaceholder('Please fill field name');
-        this.NameEN = page.getByPlaceholder('Please fill field English name');
+        this.nameTH = page.getByPlaceholder('Please fill field name');
+        this.nameEN = page.getByPlaceholder('Please fill field English name');
         this.inputTypeD = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
+        this.editEacademicNameTH = page.locator('//*[@id="request-form_requestName"]')
+        this.editEacademicNameEN = page.locator('//*[@id="request-form_requestNameEng"]')
+        this.editTypeD = page.locator(`(//span[@class='ant-select-selection-item'])[2]`);
+        this.editApprovalGroup = page.locator('//*[@id="request-form"]/div[8]/div[3]/div[1]/div/div/div/div/div[2]/div[1]/div/div/div/div[2]/div/div/div/div')
+
+        this.editNameTH = page.getByTestId('fieldName-0').getByPlaceholder('Please fill field name');
+        this.editNameEN = page.getByTestId('fieldNameEng-0').getByPlaceholder('Please fill field English name');
         this.longTextType = page.getByTitle('Long text');
         this.courseSelectionType = page.getByTitle('Course selection');
         this.nextEacademicForm = page.locator('//*[@id="request-form"]/div[8]/div[5]/button');
         this.dropdownApprovalGroup = page.getByLabel('Approval group');
         this.advisorType = page.getByTitle('อาจารย์ที่ปรึกษา');
-        this.deanType = page.getByTitle('คณบดี');
+        this.deanType = page.getByTitle('คณะที่นักศึกษาสังกัดอยู่');
         this.addApproval = page.locator('//*[@id="request-form"]/div[8]/div[3]/div[2]/button');
         this.nextApproveProcess = page.locator('//*[@id="request-form"]/div[8]/div[5]/button[2]');
         this.checkboxSci = page.locator('//*[@id="request-form_target_facultyIds"]/div/div[7]/label/span[1]/input');
@@ -46,7 +53,7 @@ exports.RequestForm = class RequestForm {
         await this.kebabButton.click();
     }
     async pressEditButton(){
-        await this.saveEditButton.click();
+        await this.editButton.click();
     }
     async inputEacademicFormTH(inputEacademicNameTH){
         await this.eacademicNameTH.fill(inputEacademicNameTH);
@@ -65,10 +72,10 @@ exports.RequestForm = class RequestForm {
         await this.descriptionEN.fill(detailEN);
     }
     async inputNameFormTH(nameTH){
-        await this.NameTH.fill(nameTH);
+        await this.nameTH.fill(nameTH);
     }
     async inputNameFormEN(nameEN){
-        await this.NameEN.fill(nameEN);
+        await this.nameEN.fill(nameEN);
     }
     async inputType(){
         await this.inputTypeD.click();
@@ -84,7 +91,6 @@ exports.RequestForm = class RequestForm {
         await this.advisorType.click();
     }
     async chooseDean(){
-        await this.dropdownApprovalGroup.click();
         await this.deanType.click();
     }
     async nextApprove(){
@@ -96,26 +102,26 @@ exports.RequestForm = class RequestForm {
     async createForm(){
         await this.createButton.click();
     }
-    async editEacademicFormTH(editEacademicNameTH){
-        await this.eacademicNameTH.fill(editEacademicNameTH);
+    async editEacademicFormTH(eacademicNameFormTH){
+        await this.editEacademicNameTH.fill(eacademicNameFormTH);
     }
-    async editEacademicFormEN(editEacademicNameEN){
-        await this.eacademicNameEN.fill(editEacademicNameEN);
+    async editEacademicFormEN(eacademicNameFormEN){
+        await this.editEacademicNameEN.fill(eacademicNameFormEN);
     }
     async editNameFormTH(nameTH){
-        await this.NameTH.fill(nameTH);
+        await this.editNameTH.fill(nameTH);
     }
     async editNameFormEN(nameEN){
-        await this.NameEN.fill(nameEN);
+        await this.editNameEN.fill(nameEN);
     }
     async editType(){
-        await this.inputTypeD.click();
+        await this.editTypeD.click();
         await this.courseSelectionType.click();
     }
-    async addApprovalProcess(){
-        await this.addApproval().click();
+    async editApprovalProcess(){
+        await this.editApprovalGroup.click();
     }
     async saveEdit(){
-        await this.saveEditButton().click();
+        await this.saveEditButton.click();
     }
 };

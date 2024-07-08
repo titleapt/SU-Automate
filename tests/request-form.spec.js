@@ -12,7 +12,7 @@ const testData = {
     nameTH: "ชื่ออาจารย์",
     nameEN: "teacherName",
     editEacademicNameTH: "แก้ไขชื่อคำร้องภาษาไทย",
-    editEacademicNameENe: "แก้ไขชื่อคำร้องภาษาอังกฤษ",
+    editEacademicNameEN: "แก้ไขชื่อคำร้องภาษาอังกฤษ",
     editnameTH: "ชื่อ",
     editnameEN: "Name",
 };
@@ -30,8 +30,10 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
         await test.step("Check URL SU Smart Plus", async () => {
             await requestForm.waitUrl(testData.suDev);
         })
-        await test.step("create e-academic form", async () => {
+        await test.step("press tab e-academic form", async () => {
             await requestForm.tabEacademic();
+        })
+        await test.step("create e-academic form", async () => {
             await requestForm.createEacademic();
             await requestForm.inputEacademicFormTH(testData.eacademicNameTH);
             await requestForm.inputEacademicFormEN(testData.eacademicNameEN);
@@ -51,16 +53,18 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
         await test.step("edit e-academic form", async () => {
             await requestForm.pressKebabButton();
             await requestForm.pressEditButton();
-            await requestForm.inputEacademicFormTH(testData.editEacademicNameTH);
-            await requestForm.inputEacademicFormEN(testData.editEacademicNameENe);
+            await requestForm.editEacademicFormTH(testData.editEacademicNameTH);
+            await requestForm.editEacademicFormEN(testData.editEacademicNameEN);
             await requestForm.editNameFormTH(testData.editnameTH);
             await requestForm.editNameFormEN(testData.editnameEN);
             await requestForm.editType();
             await requestForm.nextEacademic();
-            await requestForm.addApprovalProcess();
+            await requestForm.editApprovalProcess();
             await requestForm.chooseDean();
             await requestForm.nextApprove();
             await requestForm.saveEdit();
+            await requestForm.checkEdited();
         })
+
     });
 });
