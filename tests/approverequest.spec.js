@@ -23,7 +23,6 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
     test("กรณี Approve/Reject คำร้องนักศึกษา", async ({ page }) => {
         const approveRequest = new TabApproveRequest(page);
 
-
         await test.step("กรณี Approve คำร้องนักศึกษา แบบมีเงื่อนไข Meeting Resolution Approval", async () => {
             await approveRequest.clickEAcademic();
             await approveRequest.clicktabApproveRequest();
@@ -36,8 +35,8 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await approveRequest.enterFieldReferenceNumber(testData.ReferenceNumber);
             await approveRequest.enterFieldOtherDetail(testData.OtherDetail);
             await approveRequest.clickButtonClose();
-            // await approveRequest.clickButtonConfirm();
-            // await page.waitForTimeout(2000);
+            await approveRequest.clickButtonConfirm();
+            await page.waitForTimeout(3000);
         });
 
         await test.step("กรณี Reject คำร้องนักศึกษา แบบมีเงื่อนไข Meeting Resolution Approval", async () => {
@@ -55,6 +54,15 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await page.waitForTimeout(3000);
         });
 
+        await test.step("กรณี Cancel ไม่ทำ Action อะไรกับคำร้องนั้นต่อ", async () => {
+            await approveRequest.clickEAcademic();
+            await approveRequest.clicktabApproveRequest();
+            await approveRequest.selectFilterByRequestForm(testData.filterRequestForm);
+            await approveRequest.selectFilterByStatus(testData.filterByStatus);
+            await approveRequest.clickSeemore();
+            await approveRequest.clickButtonCancel();
+            await page.waitForTimeout(3000);
+        });
     });
 
 })
