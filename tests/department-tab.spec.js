@@ -26,5 +26,20 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await department.clickDeleteReviewer();
             await department.clickSave();
         });
+
+        await test.step("กรณีเพิ่ม Approve", async () => {
+            const department = new tabDepartmentPage(page);
+            await department.goToListApprover();
+            await page.waitForTimeout(2000);
+            await department.fillInName();
+            await department.clickSave();
+        });
+        await test.step("กรณีลบ Approve", async () => {
+            const department = new tabDepartmentPage(page);
+            await department.goToListApprover();
+            await page.waitForTimeout(2000);
+            await department.clickDeleteApprove();
+            await department.clickSave();
+        });
     });
 });
