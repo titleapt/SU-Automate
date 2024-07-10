@@ -18,6 +18,7 @@ exports.RequestForm = class RequestForm {
         this.nameEN = page.getByPlaceholder('Please fill field English name');
         this.inputTypeD = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
 
+        this.inputSearch = page.locator('//*[@id="root"]/div/div/div/div/main/div/div[1]/div[1]/span/input')
         this.editEacademicNameTH = page.locator('//*[@id="request-form_requestName"]')
         this.editEacademicNameEN = page.locator('//*[@id="request-form_requestNameEng"]')
         this.editTypeD = page.locator(`(//span[@class='ant-select-selection-item'])[2]`);
@@ -129,6 +130,11 @@ exports.RequestForm = class RequestForm {
     }
     async checkEdited(nameEdit){
         await expect(this.page.getByRole('cell', { name: nameEdit }).first()).toBeVisible();
-
+    }
+    async search(searchName){
+        await this.inputSearch.fill(searchName)
+    }
+    async checkSearch(nameSearch){
+        await expect(this.page.getByRole('cell', { name: nameSearch }).first()).toBeVisible();
     }
 };
