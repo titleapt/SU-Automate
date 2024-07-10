@@ -66,5 +66,9 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.saveEdit();
             await requestForm.checkEdited(testData.editEacademicNameTH)
         })
+        await test.step("search e-academic form", async () => {
+            await requestForm.search(testData.editEacademicNameTH)
+            await requestForm.checkSearch(testData.editEacademicNameTH)
+        })
     });
 });
