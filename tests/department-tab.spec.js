@@ -28,7 +28,7 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await department.clickSave();
         });
 
-        await test.step("กรณีเพิ่ม Approve", async () => {
+        await test.step("กรณีเพิ่ม Approver", async () => {
             const department = new tabDepartmentPage(page);
             await department.goToListApprover();
             await page.waitForTimeout(2000);
@@ -36,7 +36,7 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await department.fillInName();
             await department.clickSave();
         });
-        await test.step("กรณีลบ Approve", async () => {
+        await test.step("กรณีลบ Approver", async () => {
             const department = new tabDepartmentPage(page);
             await department.goToListApprover();
             await page.waitForTimeout(2000);
