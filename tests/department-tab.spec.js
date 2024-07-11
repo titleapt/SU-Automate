@@ -16,6 +16,7 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             await department.clickDropdownEAcademic();
             await department.goToTabDepartment();
             await department.goToListReviewer();
+            await department.clickAddMoreReviewer();
             await department.fillInName();
             await department.clickSave();
         });
@@ -31,6 +32,7 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
             const department = new tabDepartmentPage(page);
             await department.goToListApprover();
             await page.waitForTimeout(2000);
+            await department.clickAddMoreApprover();
             await department.fillInName();
             await department.clickSave();
         });

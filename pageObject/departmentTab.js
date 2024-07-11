@@ -4,19 +4,19 @@ const { chromium } = require("@playwright/test");
 exports.tabDepartmentPage = class tabDepartmentPage {
   constructor(page) {
     this.page = page;
-    this.tabEAcademic = page.locator(`//span[text()='e-Academic']`)
-    this.tabDepartment = page.locator(`//span[text()='Departments']`);
-    this.buttonReviewer = page.locator(`//*[@id="root"]/div/div/div/div/main/div/div/div/div/div/div/div/table/tbody/tr[4]/td[3]/div/button[1]/span`);
-    this.fieldInputName = page.locator("id=request-faculty-approval-config_0_approvals_0");
-    this.buttonDeleteReviewer = page.locator("//span[text()='Delete reviewer']"); 
-    this.buttonAddReviewer = page.locator("//span[text()='Add reviewer']");       
+    this.tabEAcademic = page.getByText('e-Academic');  
+    this.tabDepartment = page.getByText('Departments'); 
+    this.buttonReviewer = page.getByTestId('seemore-request-faculty-reviewer-config-7'); // reviewer คณะวิทยาศาสตร์
+    this.fieldInputName = page.locator('#request-faculty-approval-config_0_approvals_1'); 
+    this.buttonDeleteReviewer = page.getByRole('button', { name: 'minus Delete reviewer' }).nth(1); 
+    this.buttonAddReviewer = page.locator(`//span[text()='Add reviewer']`);   
     
-    this.buttonApprover = page.locator("//span[text()='Approver']");
-    this.buttonDeleteApprover = page.locator("//span[text()='Delete approver']");
+    this.buttonApprover = page.getByTestId('seemore-request-faculty-approval-config-7'); // approver คณะวิทยาศาสตร์
+    this.buttonDeleteApprover = page.getByRole('button', { name: 'minus Delete approver' }).nth(1);
     this.buttonAddApprover = page.locator("//span[text()='Add approver']");
 
-    this.buttonCancel = page.locator("//span[text()='Cancel']")
-    this.buttonSave = page.locator("//span[text()='Save']")
+    this.buttonCancel = page.getByTestId('cancel-request-form-button');
+    this.buttonSave = page.getByTestId('save-request-form-button');
   }
   
   async clickDropdownEAcademic(){
