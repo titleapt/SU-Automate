@@ -33,6 +33,11 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
         await test.step("press tab e-academic form", async () => {
             await requestForm.tabEacademic();
         })
+        await test.step("filter e-academic form", async () => {
+            await requestForm.filterGroup();
+            await requestForm.chooseGeneral();
+            await requestForm.checkTypeGeneral();
+        })
         await test.step("create e-academic form", async () => {
             await requestForm.createEacademic();
             await requestForm.inputEacademicFormTH(testData.eacademicNameTH);
@@ -49,7 +54,7 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.nextApprove();
             await requestForm.chooseSci();
             await requestForm.createForm();
-            await requestForm.checkCreated(testData.eacademicNameTH)
+            await requestForm.checkCreated(testData.eacademicNameEN)
         })
         await test.step("edit e-academic form", async () => {
             await requestForm.pressKebabButton();
@@ -64,11 +69,11 @@ test.describe("ตรวจสอบการทำงานของ Tab E-acad
             await requestForm.chooseDean();
             await requestForm.nextApprove();
             await requestForm.saveEdit();
-            await requestForm.checkEdited(testData.editEacademicNameTH)
+            await requestForm.checkEdited(testData.editEacademicNameEN)            
         })
         await test.step("search e-academic form", async () => {
-            await requestForm.search(testData.editEacademicNameTH)
-            await requestForm.checkSearch(testData.editEacademicNameTH)
+            await requestForm.search(testData.editEacademicNameEN)
+            await requestForm.checkSearch(testData.editEacademicNameEN)
         })
     });
 });

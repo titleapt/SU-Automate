@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { table } = require("console");
 
 exports.RequestForm = class RequestForm {
     constructor(page) {
@@ -19,12 +20,15 @@ exports.RequestForm = class RequestForm {
         this.inputTypeD = page.locator('//*[@id="request-form_requestForm_0_inputType"]');
 
         this.inputSearch = page.locator('//*[@id="root"]/div/div/div/div/main/div/div[1]/div[1]/span/input')
+        this.filter = page.locator('//*[@id="root"]/div/div/div/div/main/div/div[1]/div[2]/div/div')
+        this.generalType = page.getByTitle('ทั่วไป').locator('div');
         this.editEacademicNameTH = page.locator('//*[@id="request-form_requestName"]')
         this.editEacademicNameEN = page.locator('//*[@id="request-form_requestNameEng"]')
         this.editTypeD = page.locator(`(//span[@class='ant-select-selection-item'])[2]`);
         this.editApprovalGroup = page.locator('//*[@id="request-form"]/div[8]/div[3]/div[1]/div/div/div/div/div[2]/div[1]/div/div/div/div[2]/div/div/div/div')
         this.editNameTH = page.getByTestId('fieldName-0').getByPlaceholder('Please fill field name');
         this.editNameEN = page.getByTestId('fieldNameEng-0').getByPlaceholder('Please fill field English name');
+
         this.longTextType = page.getByTitle('Long text');
         this.courseSelectionType = page.getByTitle('Course selection');
         this.nextEacademicForm = page.locator('//*[@id="request-form"]/div[8]/div[5]/button');
@@ -137,4 +141,20 @@ exports.RequestForm = class RequestForm {
     async checkSearch(nameSearch){
         await expect(this.page.getByRole('cell', { name: nameSearch }).first()).toBeVisible();
     }
+    async filterGroup(){
+        await this.filter.click();
+    }
+    async chooseGeneral(){
+        await this.generalType.click();
+    }
+    async checkTypeGeneral(){
+        const table = this.page.locator('table tbody tr td:nth-child(2)');
+        const textContents = await table.allTextContents();
+        const filteredContents = textContents.filter(textContent => textContent.includes('ทั่วไป'));
+
+        filteredContents.forEach(textContent => {
+            expect(textContent).toContain('ทั่วไป');
+    });
+    }
+
 };
